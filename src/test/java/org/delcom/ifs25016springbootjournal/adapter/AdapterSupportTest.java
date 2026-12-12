@@ -157,6 +157,7 @@ class AdapterSupportTest {
         storage.delete("/etc/passwd");
         storage.delete("/uploads/../" + outside.getFileName());
         storage.delete("/uploads/../../../" + outside.toAbsolutePath().toString().substring(1));
+        storage.delete("/uploads/a\0b"); // karakter yang tidak sah di semua sistem operasi
         assertTrue(Files.exists(outside));
         Files.deleteIfExists(outside);
     }

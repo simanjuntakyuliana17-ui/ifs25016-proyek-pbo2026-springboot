@@ -141,7 +141,7 @@ class JdbcRepositoriesTest {
         User a = user("a");
         JournalEntry e = entry(a.getId(), "Judul", "Isi jurnal panjang", LocalDate.of(2026, 12, 8), Mood.CALM);
         e.setMoodConfidence(80);
-        e.setMoodKeywords("tenang|santai");
+        e.setMoodKeywords("tenang\nsantai");
         e.setReflection("Refleksi");
         e.setAnalyzedAt(NOW);
         entries.save(e);

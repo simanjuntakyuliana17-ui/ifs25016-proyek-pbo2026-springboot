@@ -6,6 +6,7 @@ import org.delcom.ifs25016springbootjournal.domain.port.IFileStorage;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Set;
@@ -60,7 +61,12 @@ public class LocalFileStorage implements IFileStorage {
         if (publicPath == null || !publicPath.startsWith(PREFIX)) {
             return;
         }
-        Path target = root.resolve(publicPath.substring(PREFIX.length())).normalize();
+        Path target;
+        try {
+            target = root.resolve(publicPath.substring(PREFIX.length())).normalize();
+        } catch (InvalidPathException e) {
+            return; // nama file tidak sah menurut sistem operasi: tidak ada yang dihapus
+        }
         if (!target.startsWith(root)) {
             return; // cegah path traversal
         }
