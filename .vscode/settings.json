@@ -1,0 +1,6 @@
+{
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "workbench.browser.openLocalhostLinks": false,
+  "workbench.externalBrowser": "chrome"
+}

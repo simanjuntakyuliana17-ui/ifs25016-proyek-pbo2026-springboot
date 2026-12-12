@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Jalankan MoodJournal (mvnw)",
+      "type": "shell",
+      "command": "./mvnw spring-boot:run",
+      "windows": { "command": ".\\mvnw.cmd spring-boot:run" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Tes (mvnw clean verify)",
+      "type": "shell",
+      "command": "./mvnw clean verify",
+      "windows": { "command": ".\\mvnw.cmd clean verify" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

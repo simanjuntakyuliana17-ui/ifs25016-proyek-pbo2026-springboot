@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "MoodJournal (App)",
+      "request": "launch",
+      "mainClass": "org.delcom.moodjournal.App",
+      "projectName": "moodjournal-p5-pbo2026-springboot",
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}

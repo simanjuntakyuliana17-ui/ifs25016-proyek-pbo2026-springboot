@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: refleksiku
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:proyek_pbo2026_journal}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 8
+
+server:
+  port: ${APP_PORT:8080}
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+
+app:
+  timezone: ${APP_TIMEZONE:Asia/Jakarta}
+  upload-dir: ${APP_UPLOAD_DIR:uploads}
+  seed-demo: ${APP_SEED_DEMO:false}
+  root:
+    username: ${ROOT_USERNAME:}
+    full-name: ${ROOT_FULL_NAME:Administrator}
+    password: ${ROOT_PASSWORD:}
+  ai:
+    endpoint: ${OPENAI_ENDPOINT:}
+    key: ${OPENAI_KEY:}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+    timeout-seconds: ${OPENAI_TIMEOUT_SECONDS:45}
