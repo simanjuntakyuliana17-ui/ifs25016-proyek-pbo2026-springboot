@@ -53,6 +53,7 @@ public class ProfileView extends AbstractPage {
         add(reminder);
     }
 
+    @SuppressWarnings("deprecation")
     private Div photoCard(User user) {
         Div box = new Div();
         box.addClassName("rk-photo");

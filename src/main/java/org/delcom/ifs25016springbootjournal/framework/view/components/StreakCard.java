@@ -7,6 +7,7 @@ import org.delcom.ifs25016springbootjournal.domain.model.Insights.StreakInfo;
 /** Kartu streak: api, jumlah hari berturut-turut, dan titik tujuh hari terakhir. */
 public final class StreakCard {
 
+    @SuppressWarnings("unused")
     private static final String[] DAYS = {"S", "S", "R", "K", "J", "S", "M"};
 
     private StreakCard() {

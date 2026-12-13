@@ -23,6 +23,7 @@ import java.util.function.Supplier;
  * Isi lengkap satu jurnal beserta hasil AI-nya. Analisis dan refleksi yang sudah tersimpan
  * langsung tampil; bila belum ada, pengguna memintanya lewat tombol (dengan loading indicator).
  */
+@SuppressWarnings("unused")
 public class JournalDetailDialog extends Dialog {
 
     private final JournalUseCase journals;

@@ -1,0 +1,14 @@
+{
+  "properties": [
+    { "name": "app.timezone", "type": "java.lang.String", "description": "Zona waktu aplikasi.", "defaultValue": "Asia/Jakarta" },
+    { "name": "app.upload-dir", "type": "java.lang.String", "description": "Folder penyimpanan file upload.", "defaultValue": "uploads" },
+    { "name": "app.seed-demo", "type": "java.lang.Boolean", "description": "Isi data demo saat start.", "defaultValue": false },
+    { "name": "app.root.username", "type": "java.lang.String", "description": "Username akun root/admin awal." },
+    { "name": "app.root.full-name", "type": "java.lang.String", "description": "Nama lengkap akun root.", "defaultValue": "Administrator" },
+    { "name": "app.root.password", "type": "java.lang.String", "description": "Password akun root awal." },
+    { "name": "app.ai.endpoint", "type": "java.lang.String", "description": "Endpoint API AI (OpenAI-compatible)." },
+    { "name": "app.ai.key", "type": "java.lang.String", "description": "API key AI." },
+    { "name": "app.ai.model", "type": "java.lang.String", "description": "Nama model AI.", "defaultValue": "gpt-4o-mini" },
+    { "name": "app.ai.timeout-seconds", "type": "java.lang.Integer", "description": "Batas waktu panggilan AI (detik).", "defaultValue": 45 }
+  ]
+}
