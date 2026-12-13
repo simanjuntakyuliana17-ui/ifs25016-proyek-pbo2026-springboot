@@ -13,7 +13,7 @@
 
     <groupId>org.delcom</groupId>
     <artifactId>ifs25016-proyek-pbo2026-springboot-journal</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
     <name>RefleksiKu - Journal / Mood Tracker with AI</name>
     <description>Jurnal harian dengan deteksi mood, ringkasan mingguan, dan refleksi berbasis AI.</description>
 
