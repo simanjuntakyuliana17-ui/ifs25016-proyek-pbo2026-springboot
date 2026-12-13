@@ -110,13 +110,12 @@ public class WeeklySummaryUseCase {
     /** Mood terbanyak; bila seri, mood dari jurnal paling baru di antara yang seri. */
     private static Mood dominant(Map<Mood, Long> counts, List<JournalEntry> sortedAsc) {
         long max = counts.values().stream().mapToLong(Long::longValue).max().orElse(0);
-        for (int i = sortedAsc.size() - 1; i >= 0; i--) {
-            Mood m = sortedAsc.get(i).getMood();
-            if (counts.get(m) == max) {
-                return m;
-            }
-        }
-        return Mood.NEUTRAL;
+        // Bila seri, mood dari jurnal yang paling baru yang menang.
+        return sortedAsc.reversed().stream()
+                .map(JournalEntry::getMood)
+                .filter(m -> counts.get(m) == max)
+                .findFirst()
+                .orElse(Mood.NEUTRAL);
     }
 
     private static List<WeeklyEntryInput> toInputs(List<JournalEntry> list) {

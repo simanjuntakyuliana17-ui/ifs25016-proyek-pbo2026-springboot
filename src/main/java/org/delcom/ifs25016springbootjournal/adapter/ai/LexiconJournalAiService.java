@@ -317,11 +317,7 @@ public class LexiconJournalAiService implements IJournalAiService {
         if (!themes.isEmpty()) {
             questions.add(themes.get(0).theme.question());
         }
-        for (String q : MOOD_QUESTIONS.get(mood)) {
-            if (questions.size() < 3) {
-                questions.add(q);
-            }
-        }
+        questions.addAll(MOOD_QUESTIONS.get(mood));
         String step = themes.isEmpty() ? MOOD_STEP.get(mood) : themes.get(0).theme.step();
         String affirmation = AFFIRM.get(mood).get(pick);
         if (crisis) {
@@ -429,7 +425,7 @@ public class LexiconJournalAiService implements IJournalAiService {
 
     private static void addKeyword(List<String> keywords, String word) {
         String w = word.trim();
-        if (w.length() > 2 && keywords.stream().noneMatch(k -> k.equalsIgnoreCase(w))) {
+        if (keywords.stream().noneMatch(k -> k.equalsIgnoreCase(w))) {
             keywords.add(w);
         }
     }
@@ -529,7 +525,7 @@ public class LexiconJournalAiService implements IJournalAiService {
         int top = 0;
         for (Mood m : Mood.values()) {
             int c = counts.getOrDefault(m, 0);
-            if (c > top || (c == top && c > 0 && m == dominant)) {
+            if (c > top) {
                 top = c;
                 dominant = m;
             }
@@ -569,7 +565,7 @@ public class LexiconJournalAiService implements IJournalAiService {
         }
         Set<String> kws = new LinkedHashSet<>();
         entries.forEach(e -> kws.addAll(e.keywords()));
-        if (!kws.isEmpty() && highlights.size() < 3) {
+        if (!kws.isEmpty()) {
             highlights.add("Kata yang sering muncul: " + String.join(", ", kws.stream().limit(3).toList()));
         }
         String advice = avg < 3

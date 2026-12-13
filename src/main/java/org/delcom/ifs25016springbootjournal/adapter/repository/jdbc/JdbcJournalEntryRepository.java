@@ -228,13 +228,9 @@ public class JdbcJournalEntryRepository extends AbstractJdbcRepository<JournalEn
             try (ResultSet rs = ps.executeQuery()) {
                 Map<Mood, Long> out = new EnumMap<>(Mood.class);
                 while (rs.next()) {
-                    Mood.parse(rs.getString(1)).ifPresent(m -> {
-                        try {
-                            out.put(m, rs.getLong(2));
-                        } catch (SQLException e) {
-                            throw wrap("membaca statistik mood", e);
-                        }
-                    });
+                    String name = rs.getString(1);
+                    long total = rs.getLong(2);
+                    Mood.parse(name).ifPresent(m -> out.put(m, total));
                 }
                 return out;
             }

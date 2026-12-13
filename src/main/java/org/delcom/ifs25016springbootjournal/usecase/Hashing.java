@@ -12,11 +12,15 @@ final class Hashing {
     }
 
     static String sha256(String text) {
+        return digest("SHA-256", text);
+    }
+
+    static String digest(String algorithm, String text) {
         try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            MessageDigest md = MessageDigest.getInstance(algorithm);
             return HexFormat.of().formatHex(md.digest(text.getBytes(StandardCharsets.UTF_8)));
         } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException("SHA-256 tidak tersedia di JVM ini", e);
+            throw new IllegalStateException(algorithm + " tidak tersedia di JVM ini", e);
         }
     }
 }

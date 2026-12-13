@@ -24,7 +24,7 @@ public class SchemaInitializer {
     }
 
     public void initialize() {
-        List<String> statements = statements(readSchema());
+        List<String> statements = statements(readSchema(RESOURCE));
         try (Connection c = dataSource.getConnection(); Statement st = c.createStatement()) {
             for (String sql : statements) {
                 st.execute(sql);
@@ -34,14 +34,18 @@ public class SchemaInitializer {
         }
     }
 
-    private static String readSchema() {
-        try (InputStream in = SchemaInitializer.class.getResourceAsStream(RESOURCE)) {
+    static String readSchema(String resource) {
+        return readAll(SchemaInitializer.class.getResourceAsStream(resource), resource);
+    }
+
+    static String readAll(InputStream source, String resource) {
+        try (InputStream in = source) {
             if (in == null) {
-                throw new IllegalStateException("Berkas " + RESOURCE + " tidak ditemukan di classpath.");
+                throw new IllegalStateException("Berkas " + resource + " tidak ditemukan di classpath.");
             }
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
-            throw new IllegalStateException("Gagal membaca " + RESOURCE, e);
+            throw new IllegalStateException("Gagal membaca " + resource, e);
         }
     }
 
