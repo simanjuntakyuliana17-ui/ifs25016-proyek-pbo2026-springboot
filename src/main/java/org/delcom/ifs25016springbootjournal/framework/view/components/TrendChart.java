@@ -23,8 +23,8 @@ public final class TrendChart {
 
     public static Html create(List<TrendPoint> points) {
         int n = points.size();
-        double plotW = W - LEFT - RIGHT;
-        double plotH = H - TOP - BOTTOM;
+        double plotW = (double) W - LEFT - RIGHT;
+        double plotH = (double) H - TOP - BOTTOM;
         StringBuilder svg = new StringBuilder();
         svg.append("<div class=\"rk-trend\"><svg viewBox=\"0 0 ").append(W).append(' ').append(H)
                 .append("\" role=\"img\" aria-label=\"Grafik tren skor suasana hati\" preserveAspectRatio=\"xMidYMid meet\">");

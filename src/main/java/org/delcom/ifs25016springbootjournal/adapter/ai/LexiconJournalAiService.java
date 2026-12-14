@@ -69,11 +69,11 @@ public class LexiconJournalAiService implements IJournalAiService {
     }
 
     /** Satu tema kejadian beserta bahan kalimat empatiknya. */
-    private record Theme(String key, String trigger, String[] cues, Mood mood, double weight, String clause,
+    private record Theme(String key, String trigger, List<String> cues, Mood mood, double weight, String clause,
                          String insight, String question, String step) {
         Theme(String key, String trigger, String cues, Mood mood, double weight, String clause, String insight,
               String question, String step) {
-            this(key, trigger, cues.split(","), mood, weight, clause, insight, question, step);
+            this(key, trigger, List.of(cues.split(",")), mood, weight, clause, insight, question, step);
         }
     }
 
