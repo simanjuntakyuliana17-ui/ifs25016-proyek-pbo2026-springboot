@@ -102,11 +102,10 @@ public class JournalEditorDialog extends Dialog {
             List<String> own = new ArrayList<>(existing.triggerList());
             List<String> custom = new ArrayList<>();
             for (String t : own) {
-                if (Triggers.PRESETS.stream().anyMatch(p -> p.equalsIgnoreCase(t))) {
-                    selectedTriggers.add(Triggers.PRESETS.stream().filter(p -> p.equalsIgnoreCase(t)).findFirst().get());
-                } else {
-                    custom.add(t);
-                }
+                Triggers.PRESETS.stream()
+                    .filter(p -> p.equalsIgnoreCase(t))
+                    .findFirst()
+                    .ifPresentOrElse(selectedTriggers::add, () -> custom.add(t));
             }
             customTriggers.setValue(String.join(", ", custom));
         }
