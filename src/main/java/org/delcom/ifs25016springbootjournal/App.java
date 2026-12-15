@@ -10,7 +10,6 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 import java.nio.file.Path;
-import java.util.Map;
 
 /**
  * Titik masuk aplikasi RefleksiKu. {@code @Push} diperlukan agar hasil AI yang selesai di thread
@@ -23,16 +22,9 @@ import java.util.Map;
 @StyleSheet("styles.css")
 public class App implements AppShellConfigurator {
 
-    private static final String FONTS = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;"
-            + "9..144,600&family=Inter:wght@400;500;600;700&display=swap";
-    private static final String ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' "
-            + "viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3C/svg%3E";
-
     @Override
     public void configurePage(AppShellSettings settings) {
-        // media="print" membuat browser mengunduh font tanpa menunda tampilan, lalu diaktifkan setelah selesai.
-        settings.addLink(FONTS, Map.of("rel", "stylesheet", "media", "print", "onload", "this.media='all'"));
-        settings.addFavIcon("icon", ICON, "any");
+        PageHead.apply(settings);
     }
 
     public static void main(String[] args) {
