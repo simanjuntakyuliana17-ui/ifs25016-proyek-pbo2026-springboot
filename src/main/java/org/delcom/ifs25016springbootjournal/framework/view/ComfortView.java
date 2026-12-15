@@ -3,7 +3,7 @@ package org.delcom.ifs25016springbootjournal.framework.view;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H4;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.NativeButton;
 import com.vaadin.flow.component.html.OrderedList;
@@ -120,7 +120,7 @@ public class ComfortView extends AbstractPage {
             OrderedList steps = new OrderedList();
             steps.addClassName("rk-list");
             t.steps().forEach(s -> steps.add(new ListItem(s)));
-            Div card = new Div(new H4(t.title()), new Paragraph(t.description()), steps);
+            Div card = new Div(new H2(t.title()), new Paragraph(t.description()), steps);
             card.addClassName("rk-technique");
             techniques.add(card);
         }
@@ -131,11 +131,11 @@ public class ComfortView extends AbstractPage {
         mine.stream().limit(3).forEach(i -> picks.add(itemCard(userId, i)));
         Div mineBox = new Div();
         if (!mine.isEmpty()) {
-            mineBox.add(new H4("Dari kotakmu sendiri"), picks);
+            mineBox.add(Widgets.subheading("Dari kotakmu sendiri"), picks);
         }
 
         Div body = new Div(moods, story, ask, loading, noteHost, breath, breathHint,
-                new H4("Teknik cepat untuk " + MoodPresenter.label(feeling).toLowerCase()), techniques, mineBox);
+                Widgets.subheading("Teknik cepat untuk " + MoodPresenter.label(feeling).toLowerCase()), techniques, mineBox);
         body.addClassName("rk-stack");
         return Widgets.card("Aku butuh P3K sekarang", "Pilih perasaanmu, lalu ikuti langkah yang paling terasa cocok.", body);
     }

@@ -45,6 +45,8 @@ public final class AuthLayout {
 
         Div root = new Div(hero, panel);
         root.addClassName("rk-auth");
+        root.getElement().setAttribute("role", "main");
+        root.addAttachListener(e -> Widgets.preparePage(e.getUI()));
         return root;
     }
 }

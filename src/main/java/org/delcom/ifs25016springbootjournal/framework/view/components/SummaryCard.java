@@ -1,7 +1,6 @@
 package org.delcom.ifs25016springbootjournal.framework.view.components;
 
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H4;
 import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
@@ -39,12 +38,12 @@ public final class SummaryCard {
             UnorderedList list = new UnorderedList();
             list.addClassName("rk-list");
             s.highlightList().forEach(h -> list.add(new ListItem(h)));
-            card.add(new H4("Sorotan minggu ini"), list);
+            card.add(Widgets.subheading("Sorotan minggu ini"), list);
         }
         if (s.getAdvice() != null && !s.getAdvice().isBlank()) {
             Paragraph advice = new Paragraph(s.getAdvice());
             advice.addClassName("rk-week-text");
-            card.add(new H4("Saran untuk minggu depan"), advice);
+            card.add(Widgets.subheading("Saran untuk minggu depan"), advice);
         }
         Paragraph note = new Paragraph("Ringkasan ini dibuat AI dari jurnalmu sebagai bahan refleksi, bukan diagnosis medis.");
         note.addClassName("rk-note");

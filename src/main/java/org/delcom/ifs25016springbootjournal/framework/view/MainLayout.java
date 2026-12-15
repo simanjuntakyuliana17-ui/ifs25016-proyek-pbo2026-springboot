@@ -22,6 +22,7 @@ import org.delcom.ifs25016springbootjournal.domain.model.Affirmations;
 import org.delcom.ifs25016springbootjournal.domain.model.Insights.StreakInfo;
 import org.delcom.ifs25016springbootjournal.framework.view.components.BrowserActions;
 import org.delcom.ifs25016springbootjournal.framework.view.components.JournalDialogs;
+import org.delcom.ifs25016springbootjournal.framework.view.components.Widgets;
 import org.delcom.ifs25016springbootjournal.framework.view.components.StreakCard;
 import org.delcom.ifs25016springbootjournal.usecase.InsightsUseCase;
 import org.delcom.ifs25016springbootjournal.usecase.JournalUseCase;
@@ -57,6 +58,8 @@ public class MainLayout extends Div implements RouterLayout {
 
         Div sidebar = new Div();
         sidebar.addClassName("rk-sidebar");
+        sidebar.getElement().setAttribute("role", "complementary");
+        sidebar.getElement().setAttribute("aria-label", "Panel samping");
         nav.addClassName("rk-nav");
         nav.getElement().setAttribute("role", "navigation");
         nav.getElement().setAttribute("aria-label", "Menu utama");
@@ -72,6 +75,8 @@ public class MainLayout extends Div implements RouterLayout {
         mobileLogout.addClickListener(e -> confirmLogout());
         Div topbar = new Div(Brand.row(), mobileLogout);
         topbar.addClassName("rk-topbar");
+        topbar.getElement().setAttribute("role", "banner");
+        host.getElement().setAttribute("role", "main");
 
         Div main = new Div(topbar, host);
         main.addClassName("rk-main");
@@ -92,6 +97,7 @@ public class MainLayout extends Div implements RouterLayout {
     @Override
     protected void onAttach(AttachEvent attachEvent) {
         super.onAttach(attachEvent);
+        Widgets.preparePage(attachEvent.getUI());
         renderUser();
         auth.currentUser().ifPresent(u -> MoodTheme.refresh(journals, u.getId()));
     }

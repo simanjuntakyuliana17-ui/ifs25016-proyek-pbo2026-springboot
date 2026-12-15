@@ -4,7 +4,7 @@ import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.html.H4;
+import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.OrderedList;
 import com.vaadin.flow.component.html.Paragraph;
@@ -138,7 +138,7 @@ public class JournalDetailDialog extends Dialog {
             Button analyze = Widgets.primary("Analisis mood", VaadinIcon.MAGIC);
             analyze.setEnabled(!busy);
             analyze.addClickListener(e -> analyzeNow());
-            box.add(new H4("Mood belum dianalisis"),
+            box.add(Widgets.dialogHeading("Mood belum dianalisis"),
                     new Paragraph("AI akan membaca jurnal ini dan menebak suasana hatimu."), analyze);
             return box;
         }
@@ -147,7 +147,7 @@ public class JournalDetailDialog extends Dialog {
 
         int confidence = entry.getMoodConfidence() == null ? 0 : entry.getMoodConfidence();
         Integer score = entry.scoreOrNull();
-        H4 headline = new H4("Analisis AI: " + MoodPresenter.label(entry.getMood())
+        H3 headline = new H3("Analisis AI: " + MoodPresenter.label(entry.getMood())
                 + (score == null ? "" : ", skor " + score + " dari 5"));
         headline.addClassName("rk-analysis-title");
         Div top = new Div(Widgets.moodChip(entry.getMood(), true), new Span("Keyakinan " + confidence + "%"));
@@ -198,18 +198,18 @@ public class JournalDetailDialog extends Dialog {
             ask.setEnabled(!busy);
             ask.addClickListener(e -> runAi("AI sedang menyiapkan refleksi…",
                     () -> journals.reflect(userId, entry.getId(), false), "Refleksi siap."));
-            box.add(new H4("Refleksi"),
+            box.add(Widgets.dialogHeading("Refleksi"),
                     new Paragraph("Dapatkan sudut pandang, pertanyaan untuk dipikirkan, dan satu langkah kecil."), ask);
             return box;
         }
-        H4 reflectTitle = new H4("Refleksi untukmu");
+        H3 reflectTitle = new H3("Refleksi untukmu");
         reflectTitle.addClassName("rk-reflect-title");
         box.add(reflectTitle, new Paragraph(entry.getReflection()));
         if (!entry.questionList().isEmpty()) {
             OrderedList questions = new OrderedList();
             questions.addClassName("rk-list");
             entry.questionList().forEach(q -> questions.add(new ListItem(q)));
-            box.add(new H4("Pertanyaan untuk dipikirkan"), questions);
+            box.add(Widgets.dialogHeading("Pertanyaan untuk dipikirkan"), questions);
         }
         if (entry.getReflectionStep() != null && !entry.getReflectionStep().isBlank()) {
             Div step = new Div(new Span("Langkah kecil: " + entry.getReflectionStep()));

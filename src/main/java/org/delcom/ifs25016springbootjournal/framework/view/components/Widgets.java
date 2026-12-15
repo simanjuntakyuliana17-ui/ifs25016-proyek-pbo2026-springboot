@@ -1,7 +1,9 @@
 package org.delcom.ifs25016springbootjournal.framework.view.components;
 
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.H2;
 import com.vaadin.flow.component.html.H3;
 import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
@@ -21,6 +23,23 @@ public final class Widgets {
     public static final Locale INDONESIAN = Locale.forLanguageTag("id-ID");
 
     private Widgets() {
+    }
+
+    /** Menandai bahasa dokumen dan memberi landmark pada indikator koneksi bawaan Vaadin. */
+    public static void preparePage(UI ui) {
+        ui.getPage().executeJs("""
+                document.documentElement.setAttribute('lang', 'id');
+                const mark = (tries) => {
+                    const el = document.querySelector('vaadin-connection-indicator');
+                    if (el) {
+                        el.setAttribute('role', 'region');
+                        el.setAttribute('aria-label', 'Status koneksi');
+                    } else if (tries > 0) {
+                        setTimeout(() => mark(tries - 1), 200);
+                    }
+                };
+                mark(25);
+                """);
     }
 
     /** Teks kalender berbahasa Indonesia; minggu dimulai hari Senin. */
@@ -85,11 +104,25 @@ public final class Widgets {
         box.addClassName("rk-empty");
         Div iconWrap = new Div(icon.create());
         iconWrap.addClassName("rk-empty-icon");
-        box.add(iconWrap, new H3(title), new Paragraph(text));
+        box.add(iconWrap, new H2(title), new Paragraph(text));
         if (action != null) {
             box.add(action);
         }
         return box;
+    }
+
+    /** Judul kecil di dalam halaman (level 2), agar urutan heading tidak melompat setelah judul halaman. */
+    public static H2 subheading(String text) {
+        H2 heading = new H2(text);
+        heading.addClassName("rk-subhead");
+        return heading;
+    }
+
+    /** Judul kecil di dalam dialog (level 3), di bawah judul dialog. */
+    public static H3 dialogHeading(String text) {
+        H3 heading = new H3(text);
+        heading.addClassName("rk-subhead");
+        return heading;
     }
 
     /** Indikator loading tak-tentu dengan keterangan; {@code setVisible(false)} untuk menyembunyikan. */
