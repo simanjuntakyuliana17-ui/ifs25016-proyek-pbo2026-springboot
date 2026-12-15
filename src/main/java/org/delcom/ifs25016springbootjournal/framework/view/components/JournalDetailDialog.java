@@ -23,13 +23,10 @@ import java.util.function.Supplier;
  * Isi lengkap satu jurnal beserta hasil AI-nya. Analisis dan refleksi yang sudah tersimpan
  * langsung tampil; bila belum ada, pengguna memintanya lewat tombol (dengan loading indicator).
  */
-@SuppressWarnings("unused")
 public class JournalDetailDialog extends Dialog {
 
     private final JournalUseCase journals;
     private final AsyncRunner runner;
-    private final JournalDialogs dialogs;
-    private final ComfortBoxUseCase comfort;
     private final int userId;
     private final Runnable onChanged;
 
@@ -42,9 +39,7 @@ public class JournalDetailDialog extends Dialog {
     public JournalDetailDialog(JournalUseCase journals, ComfortBoxUseCase comfort, AsyncRunner runner,
                                JournalDialogs dialogs, int userId, JournalEntry entry, Runnable onChanged) {
         this.journals = journals;
-        this.comfort = comfort;
         this.runner = runner;
-        this.dialogs = dialogs;
         this.userId = userId;
         this.entry = entry;
         this.onChanged = onChanged;
