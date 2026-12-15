@@ -36,6 +36,9 @@ import java.time.LocalDate;
  */
 public class MainLayout extends Div implements RouterLayout {
 
+    private static final String ARIA_LABEL = "aria-label";
+    private static final String LOGOUT = "Keluar";
+
     private final AuthSession auth;
     private final JournalUseCase journals;
     private final InsightsUseCase insights;
@@ -59,10 +62,10 @@ public class MainLayout extends Div implements RouterLayout {
         Div sidebar = new Div();
         sidebar.addClassName("rk-sidebar");
         sidebar.getElement().setAttribute("role", "complementary");
-        sidebar.getElement().setAttribute("aria-label", "Panel samping");
+        sidebar.getElement().setAttribute(ARIA_LABEL, "Panel samping");
         nav.addClassName("rk-nav");
         nav.getElement().setAttribute("role", "navigation");
-        nav.getElement().setAttribute("aria-label", "Menu utama");
+        nav.getElement().setAttribute(ARIA_LABEL, "Menu utama");
         Div spacer = new Div();
         spacer.addClassName("rk-spacer");
         userBox.addClassName("rk-user");
@@ -71,7 +74,7 @@ public class MainLayout extends Div implements RouterLayout {
 
         Button mobileLogout = new Button(VaadinIcon.SIGN_OUT.create());
         mobileLogout.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-        mobileLogout.getElement().setAttribute("aria-label", "Keluar");
+        mobileLogout.getElement().setAttribute(ARIA_LABEL, LOGOUT);
         mobileLogout.addClickListener(e -> confirmLogout());
         Div topbar = new Div(Brand.row(), mobileLogout);
         topbar.addClassName("rk-topbar");
@@ -149,8 +152,8 @@ public class MainLayout extends Div implements RouterLayout {
 
         Button logout = new Button(VaadinIcon.SIGN_OUT.create());
         logout.addThemeVariants(ButtonVariant.LUMO_TERTIARY);
-        logout.getElement().setAttribute("aria-label", "Keluar");
-        logout.getElement().setAttribute("title", "Keluar");
+        logout.getElement().setAttribute(ARIA_LABEL, LOGOUT);
+        logout.getElement().setAttribute("title", LOGOUT);
         logout.addClickListener(e -> confirmLogout());
         userBox.add(avatar, info, logout);
     }
@@ -191,7 +194,7 @@ public class MainLayout extends Div implements RouterLayout {
     }
 
     private void confirmLogout() {
-        Confirm.ask("Keluar dari RefleksiKu?", "Sesimu akan diakhiri dan kamu perlu masuk lagi.", "Keluar", false,
+        Confirm.ask("Keluar dari RefleksiKu?", "Sesimu akan diakhiri dan kamu perlu masuk lagi.", LOGOUT, false,
                 auth::logout);
     }
 }
